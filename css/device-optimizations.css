@@ -1,0 +1,106 @@
+/* Device-specific optimizations */
+
+/* iOS Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+    .auth-page {
+        min-height: -webkit-fill-available;
+    }
+    
+    input, select, textarea {
+        font-size: 16px !important; /* Prevents zoom on focus */
+    }
+    
+    /* Fix for iOS input shadows */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        -webkit-appearance: none;
+        border-radius: 4px;
+    }
+}
+
+/* Android Chrome specific */
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: 0.001dpcm) {
+    /* Fix for Android autofill background color */
+    input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 30px #333 inset !important;
+        -webkit-text-fill-color: white !important;
+    }
+    
+    input:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0 30px #454545 inset !important;
+    }
+}
+
+/* Windows High Contrast Mode */
+@media screen and (forced-colors: active) {
+    .auth-box {
+        border: 2px solid CanvasText;
+    }
+    
+    .btn-primary {
+        background-color: Highlight !important;
+        color: HighlightText !important;
+    }
+    
+    .form-group input {
+        border: 1px solid ButtonText;
+    }
+}
+
+/* Dark Mode Optimizations */
+@media (prefers-color-scheme: dark) {
+    .auth-page::before {
+        background: rgba(0, 0, 0, 0.8);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .auth-page {
+        background: white !important;
+    }
+    
+    .btn-primary {
+        border: 2px solid black !important;
+        color: black !important;
+        background: white !important;
+    }
+    
+    .auth-footer {
+        display: none;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .auth-box {
+        border: 3px solid white;
+    }
+    
+    .btn-primary {
+        border: 2px solid white;
+    }
+}
+
+/* Inverted Colors Mode */
+@media (inverted-colors: inverted) {
+    .auth-page {
+        filter: invert(1);
+    }
+    
+    .auth-header .logo svg {
+        filter: invert(1);
+    }
+}
